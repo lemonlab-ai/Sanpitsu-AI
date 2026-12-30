@@ -1,0 +1,207 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #efede5;
+  color: #243d35;
+  font:
+    15px/1.65 "Microsoft JhengHei",
+    sans-serif;
+  margin: 0;
+}
+main {
+  max-width: 1580px;
+  padding: 2vw 3vw;
+  margin: auto;
+}
+header,
+nav,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+header,
+.row {
+  justify-content: space-between;
+}
+nav {
+  margin: 14px 0;
+}
+
+h1,
+h2 {
+  font:
+    normal clamp(24px, 3.5vw, 39px) DFKai-SB,
+    serif;
+  margin: 0;
+}
+small,
+footer {
+  font-size: 13px;
+  color: #62675d;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: #985136;
+}
+button {
+  background: #fffdf7;
+  border: 1px solid #cfc9ba;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button.active {
+  background: #284a3f;
+  color: white;
+}
+button:hover {
+  border-color: #924b35;
+}
+
+#wrap {
+  overflow: auto;
+  direction: rtl;
+  background: #fffdf8;
+  border: 1px solid #ded8c9;
+}
+
+#grid {
+  display: grid;
+  direction: ltr;
+  grid-template-columns: repeat(22, minmax(0, 1fr));
+  padding: 2%;
+  min-width: 920px;
+}
+
+#grid button {
+  background: none;
+  border: none;
+  padding: 2%;
+  aspect-ratio: 1;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+#grid button:hover,
+#grid button:focus-visible {
+  outline: 1px solid #9c4e38;
+  background: #f7f1df;
+}
+
+img,
+svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  fill: #211e19;
+}
+
+dialog {
+  width: min(1160px, 97vw);
+  border: 0;
+  padding: 20px;
+  background: #f5f2ea;
+  color: inherit;
+  border-radius: 8px;
+  max-height: 96vh;
+}
+
+dialog::backdrop {
+  background: #132a23da;
+}
+
+#proof {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+figure div {
+  background: #fffdf8;
+}
+figcaption {
+  text-align: center;
+  padding-top: 6px;
+}
+
+#steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0 18px;
+}
+#steps button {
+  padding: 3px 10px;
+}
+footer {
+  margin: 18px 0;
+}
+a {
+  color: inherit;
+}
+pre {
+  white-space: pre-wrap;
+}
+summary {
+  cursor: pointer;
+}
+label {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+@media (max-width: 780px) {
+  #proof {
+    grid-template-columns: 1fr 1fr;
+  }
+  dialog {
+    padding: 12px;
+  }
+  button {
+    padding: 5px 8px;
+  }
+  main {
+    padding: 14px;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 7mm;
+  }
+  body {
+    background: white;
+  }
+  header,
+  nav,
+  footer,
+  dialog {
+    display: none;
+  }
+  main {
+    padding: 0;
+  }
+  #wrap {
+    border: none;
+    overflow: visible;
+  }
+  #grid {
+    min-width: 0 !important;
+    width: 100% !important;
+    padding: 0;
+  }
+}

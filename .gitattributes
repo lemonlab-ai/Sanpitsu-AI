@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.webp binary
+assets/wen/english.txt -text -whitespace
+assets/wen/zh_TW.UTF-8.txt -text -whitespace
+assets/wen/COPYING -text -whitespace
