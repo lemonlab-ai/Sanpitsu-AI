@@ -205,3 +205,6 @@ label {
     padding: 0;
   }
 }
+
+[hidden] { display: none !important; }
+#editions { margin: 8px 0; }

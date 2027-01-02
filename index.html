@@ -10,8 +10,13 @@
     <header>
       <div>
         <small>三筆　 SANPITSU</small>
+        <nav id="editions" aria-label="選擇字帖">
+          <button data-book="wen">文徵明</button>
+          <button data-book="shi">施世昱</button>
+          <button data-book="hongyi">弘一法師</button>
+        </nav>
         <h1>摩訶般若波羅蜜多心經</h1>
-        <small
+        <small id="credit"
           >文徵明書　／　高清試帖　·　題名 10 字　正文 260 字　落款 24 字</small
         >
       </div>
@@ -33,6 +38,8 @@
     </nav>
     <div id="wrap"><div id="grid"></div></div>
     <footer>
+      <div id="photoNote" hidden>私人藏照校正擷取，依原稿保留同字異形。輪廓取自墨跡，無分筆資料。文字索引沿用通行字，異體待校。</div>
+      <div id="wenNote">
       <a href="https://github.com/lemonlab-ai/Sanpitsu-AI">三筆 · 原始碼</a
       >　｜　原圖取自
       <a href="https://www.clevelandart.org/art/1963.102"
@@ -111,6 +118,7 @@
 </pre
         >
       </details>
+      </div>
     </footer>
   </main>
   <dialog id="dialog">
@@ -120,7 +128,7 @@
     </div>
     <small id="desc"></small>
     <div id="proof"></div>
-    <div class="row">
+    <div class="row" id="strokeLabel">
       <b>硬筆分筆</b><small>數字切換顯示順序，紅色為選中筆畫。僅供比對。</small>
     </div>
     <div id="steps"></div>
@@ -130,5 +138,7 @@
     </div>
   </dialog>
   <script src="assets/wen/glyphs.js"></script>
+  <script src="assets/shi/glyphs.js"></script>
+  <script src="assets/hongyi/glyphs.js"></script>
   <script src="reader.js"></script>
 </html>

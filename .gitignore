@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private source photographs and full-resolution derivatives
+/originals/
+/extracts/
