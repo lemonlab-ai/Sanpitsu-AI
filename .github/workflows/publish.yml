@@ -1,0 +1,82 @@
+name: Sanpitsu build and publish
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 build.py
+      - name: Check web and offline editions
+        run: |
+          npm install --no-save --package-lock=false playwright@1.66.1
+          npx playwright install --with-deps chromium
+          node development/check.cjs
+      - name: Package release
+        run: |
+          mkdir release
+          cp dist/offline/sanpitsu.html release/
+          (cd dist/web && zip -qr ../../release/sanpitsu-web.zip .)
+          (cd release && sha256sum sanpitsu* > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: website
+          path: dist/web/
+          retention-days: 7
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Publish verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd release
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "三筆 · Sanpitsu $GITHUB_REF_NAME" \
+            --notes "文徵明、施世昱、弘一法師三版心經。下載 sanpitsu.html 即可離線閱讀。網站部署請使用 sanpitsu-web.zip。" \
+            sanpitsu.html sanpitsu-web.zip SHA256SUMS
+
+  cloudflare:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.CLOUDFLARE_PROJECT != ''
+    runs-on: ubuntu-latest
+    concurrency: cloudflare-production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: site
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PROJECT: ${{ vars.CLOUDFLARE_PROJECT }}
+        run: |
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN" || exit 1
+          npx --yes wrangler@4.177.0 pages deploy site --project-name "$PROJECT" --branch main --commit-hash "$GITHUB_SHA"

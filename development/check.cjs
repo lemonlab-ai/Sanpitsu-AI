@@ -4,13 +4,13 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 
 (async () => {
-  const browser = await chromium.launch({channel:"msedge",headless:true});
+  const browser = await chromium.launch({channel:process.env.CI ? undefined : "msedge",headless:true});
   try {
     const page = await browser.newPage({viewport:{width:1360,height:960}});
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     page.on("requestfailed", r => errors.push(r.url().slice(0,100)));
-    for(const file of ["index.html","dist/sanpitsu.html"]){
+    for(const file of ["dist/web/index.html","dist/offline/sanpitsu.html"]){
       await page.goto(pathToFileURL(path.resolve(__dirname,"..",file)).href);
       for(const [book,n] of [["shi",276],["hongyi",268],["wen",294]]){
         await page.click('[data-book="'+book+'"]');

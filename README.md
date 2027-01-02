@@ -4,7 +4,7 @@
 
 ## 使用
 
-下載並解壓縮儲存庫，直接用瀏覽器開啟 [index.html](index.html)。保留 assets 資料夾與兩個 reader 檔案。也可以在專案根目錄執行以下指令，驗證素材並產生可單獨攜帶的 dist/sanpitsu.html。只需 Python 3.10 以上的標準函式庫。
+下載並解壓縮儲存庫，直接用瀏覽器開啟 [index.html](index.html)。保留 assets 資料夾與兩個 reader 檔案。也可以在專案根目錄執行以下指令，驗證素材並產生可單獨攜帶的 dist/offline/sanpitsu.html。只需 Python 3.10 以上的標準函式庫。
 
 ~~~sh
 python build.py
@@ -41,3 +41,10 @@ python build.py
 ~~~
 
 安裝 Node.js、Playwright 與 Edge 後可執行 `node development/check.cjs` 驗證三版閱讀器與離線檔。
+
+## 發布
+
+- `python build.py --web-only` 僅輸出 `dist/web`，供 sanpitsu.lemonlab.ai 部署。只複製閱讀器需要的切片、索引、程式與授權。每次建置會替換此目錄。
+- `python build.py` 同時輸出 `dist/offline/sanpitsu.html`。離線檔可直接下載使用。
+- PR 和 main 會建置並在 Chromium 測試兩種版本。推送 v 開頭的版本標籤後，GitHub Actions 會發布離線檔、網站 ZIP 與 SHA256SUMS。網站與離線檔均可從對應標籤重建。
+- Cloudflare Pages 可直接串接 Git，指令為 `python3 build.py --web-only`，輸出 `dist/web`。若使用 Actions 直接上傳，先建立 Pages 專案，設定變數 CLOUDFLARE_PROJECT、CLOUDFLARE_ACCOUNT_ID 和密鑰 CLOUDFLARE_API_TOKEN（限 Pages 編輯），再手動執行或推送 main。兩種部署方式擇一。
